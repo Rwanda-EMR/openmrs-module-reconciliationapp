@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
+
+	<changeSet id="reconciliationapp-20261206-create-tables" author="MoH">
+		<preConditions onFail="MARK_RAN">
+			<not><tableExists tableName="reconciliation_gb_comment"/></not>
+		</preConditions>
+		<createTable tableName="reconciliation_gb_comment">
+			<column name="reconciliation_gb_comment_id" type="int" autoIncrement="true">
+				<constraints primaryKey="true" nullable="false"/>
+			</column>
+			<column name="uuid" type="char(38)"><constraints nullable="false" unique="true"/></column>
+			<column name="global_bill_id" type="int"><constraints nullable="false"/></column>
+			<column name="comment" type="text"><constraints nullable="false"/></column>
+			<column name="creator" type="int"><constraints nullable="false"/></column>
+			<column name="date_created" type="datetime"><constraints nullable="false"/></column>
+			<column name="voided" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+			<column name="voided_by" type="int"/>
+			<column name="date_voided" type="datetime"/>
+			<column name="void_reason" type="varchar(255)"/>
+			<column name="changed_by" type="int"/>
+			<column name="date_changed" type="datetime"/>
+		</createTable>
+		<createIndex tableName="reconciliation_gb_comment" indexName="reconciliation_comment_bill_idx">
+			<column name="global_bill_id"/>
+		</createIndex>
+		<addForeignKeyConstraint constraintName="reconciliation_comment_creator_fk"
+				baseTableName="reconciliation_gb_comment" baseColumnNames="creator"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="reconciliation_comment_voided_by_fk"
+				baseTableName="reconciliation_gb_comment" baseColumnNames="voided_by"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="reconciliation_comment_changed_by_fk"
+				baseTableName="reconciliation_gb_comment" baseColumnNames="changed_by"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+	</changeSet>
+
+	<changeSet id="reconciliationapp-20261206-create-adjustment-table" author="MoH">
+		<preConditions onFail="MARK_RAN">
+			<not><tableExists tableName="reconciliation_item_adjustment"/></not>
+		</preConditions>
+		<createTable tableName="reconciliation_item_adjustment">
+			<column name="reconciliation_item_adjustment_id" type="int" autoIncrement="true">
+				<constraints primaryKey="true" nullable="false"/>
+			</column>
+			<column name="uuid" type="char(38)"><constraints nullable="false" unique="true"/></column>
+			<column name="global_bill_id" type="int"><constraints nullable="false"/></column>
+			<column name="patient_service_bill_id" type="int"><constraints nullable="false"/></column>
+			<column name="status" type="varchar(32)"><constraints nullable="false"/></column>
+			<column name="adjusted_amount" type="decimal(19,2)"/>
+			<column name="comment" type="text"/>
+			<column name="creator" type="int"><constraints nullable="false"/></column>
+			<column name="date_created" type="datetime"><constraints nullable="false"/></column>
+			<column name="voided" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+			<column name="voided_by" type="int"/>
+			<column name="date_voided" type="datetime"/>
+			<column name="void_reason" type="varchar(255)"/>
+			<column name="changed_by" type="int"/>
+			<column name="date_changed" type="datetime"/>
+		</createTable>
+		<createIndex tableName="reconciliation_item_adjustment" indexName="reconciliation_adjustment_bill_idx">
+			<column name="global_bill_id"/>
+		</createIndex>
+		<createIndex tableName="reconciliation_item_adjustment" indexName="reconciliation_adjustment_item_idx">
+			<column name="patient_service_bill_id"/>
+			<column name="voided"/>
+		</createIndex>
+		<addForeignKeyConstraint constraintName="reconciliation_adjustment_creator_fk"
+				baseTableName="reconciliation_item_adjustment" baseColumnNames="creator"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="reconciliation_adjustment_voided_by_fk"
+				baseTableName="reconciliation_item_adjustment" baseColumnNames="voided_by"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="reconciliation_adjustment_changed_by_fk"
+				baseTableName="reconciliation_item_adjustment" baseColumnNames="changed_by"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+	</changeSet>
+
+	<changeSet id="reconciliationapp-20261206-create-rc-checkers" author="MoH">
+		<preConditions onFail="MARK_RAN">
+			<not><tableExists tableName="rc_checkers"/></not>
+		</preConditions>
+		<createTable tableName="rc_checkers">
+			<column name="rc_checker_id" type="int" autoIncrement="true">
+				<constraints primaryKey="true" nullable="false"/>
+			</column>
+			<column name="uuid" type="char(38)"><constraints nullable="false" unique="true"/></column>
+			<column name="user_id" type="int"><constraints nullable="false"/></column>
+			<column name="insurance_id" type="int"><constraints nullable="false"/></column>
+			<column name="creator" type="int"><constraints nullable="false"/></column>
+			<column name="date_created" type="datetime"><constraints nullable="false"/></column>
+			<column name="voided" type="boolean" defaultValueBoolean="false"><constraints nullable="false"/></column>
+			<column name="voided_by" type="int"/>
+			<column name="date_voided" type="datetime"/>
+			<column name="void_reason" type="varchar(255)"/>
+			<column name="changed_by" type="int"/>
+			<column name="date_changed" type="datetime"/>
+		</createTable>
+		<addUniqueConstraint tableName="rc_checkers" columnNames="user_id, insurance_id"
+				constraintName="rc_checkers_user_insurance_uq"/>
+		<createIndex tableName="rc_checkers" indexName="rc_checkers_user_idx">
+			<column name="user_id"/>
+		</createIndex>
+		<addForeignKeyConstraint constraintName="rc_checkers_user_fk"
+				baseTableName="rc_checkers" baseColumnNames="user_id"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="rc_checkers_insurance_fk"
+				baseTableName="rc_checkers" baseColumnNames="insurance_id"
+				referencedTableName="moh_bill_insurance" referencedColumnNames="insurance_id"/>
+		<addForeignKeyConstraint constraintName="rc_checkers_creator_fk"
+				baseTableName="rc_checkers" baseColumnNames="creator"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="rc_checkers_voided_by_fk"
+				baseTableName="rc_checkers" baseColumnNames="voided_by"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+		<addForeignKeyConstraint constraintName="rc_checkers_changed_by_fk"
+				baseTableName="rc_checkers" baseColumnNames="changed_by"
+				referencedTableName="users" referencedColumnNames="user_id"/>
+	</changeSet>
+</databaseChangeLog>

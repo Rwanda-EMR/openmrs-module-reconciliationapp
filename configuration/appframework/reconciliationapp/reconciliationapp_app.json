@@ -1,0 +1,20 @@
+[
+  {
+    "id": "reconciliationapp.dashboard",
+    "description": "reconciliationapp.dashboard.description",
+    "label": "reconciliationapp.dashboard.label",
+    "order": 17,
+    "extensions": [
+      {
+        "id": "reconciliationapp.dashboard.homepageLink",
+        "extensionPointId": "org.openmrs.referenceapplication.homepageLink",
+        "type": "link",
+        "label": "reconciliationapp.dashboard.label",
+        "url": "reconciliationapp/dashboard.page?app=reconciliationapp.dashboard",
+        "icon": "icon-check",
+        "requiredPrivilege": "App: reconciliationapp.dashboard",
+        "order": 17
+      }
+    ]
+  }
+]

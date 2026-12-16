@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module configVersion="1.4">
+	<id>reconciliationapp</id>
+	<name>Reconciliation App Module</name>
+	<version>${project.parent.version}</version>
+	<package>org.openmrs.module.reconciliationapp</package>
+	<author>OpenMRS</author>
+	<description>Reconciliation App for Checker and Recovery roles</description>
+	<require_version>${openMRSVersion}</require_version>
+
+	<require_modules>
+		<require_module version="${uicommonsVersion}">org.openmrs.module.uicommons</require_module>
+		<require_module version="${emrapiVersion}">org.openmrs.module.emrapi</require_module>
+		<require_module version="${appframeworkVersion}">org.openmrs.module.appframework</require_module>
+		<require_module version="${appuiVersion}">org.openmrs.module.appui</require_module>
+		<require_module version="${coreappsVersion}">org.openmrs.module.coreapps</require_module>
+		<require_module version="${webservicesRestVersion}">org.openmrs.module.webservices.rest</require_module>
+		<require_module version="${mohbillingVersion}">org.openmrs.module.mohbilling</require_module>
+	</require_modules>
+
+	<activator>org.openmrs.module.reconciliationapp.ReconciliationAppActivator</activator>
+	<packagesWithMappedClasses>org.openmrs.module.reconciliationapp.model</packagesWithMappedClasses>
+
+	<messages>
+		<lang>en</lang>
+		<file>messages.properties</file>
+	</messages>
+
+	<privilege>
+		<name>App: reconciliationapp.dashboard</name>
+		<description>Access the Reconciliation App</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.viewReports</name>
+		<description>View reconciliation reports</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.viewGlobalBill</name>
+		<description>View reconciliation global bill details</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.lock</name>
+		<description>Recovery lock global bills</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.lockBill</name>
+		<description>Lock one or more bills from the bill report</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.markItems</name>
+		<description>Mark reconciliation bill items</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.comment</name>
+		<description>Add reconciliation comments</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.unlock</name>
+		<description>Administratively unlock global bills</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.configureCheckers</name>
+		<description>Assign the insurances a checker can review</description>
+	</privilege>
+	<privilege>
+		<name>Task: reconciliationapp.manageInsuranceGroups</name>
+		<description>Create, rename, retire, and fill the insurance groups used by Bill Report and Insurance Report</description>
+	</privilege>
+
+	<globalProperty>
+		<property>reconciliationapp.iremboChart.refreshSeconds</property>
+		<defaultValue>30</defaultValue>
+		<description>Seconds between refreshes of the Irembo timing chart. Allowed range is 10 to 120. A change applies on the next refresh.</description>
+	</globalProperty>
+</module>

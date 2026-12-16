@@ -1,0 +1,8 @@
+Uuid,Privilege name,Description
+dd168711-b519-4b6f-99c8-83152f571001,App: reconciliationapp.dashboard,Access the Reconciliation App
+dd168711-b519-4b6f-99c8-83152f571002,Task: reconciliationapp.viewReports,View reconciliation reports
+dd168711-b519-4b6f-99c8-83152f571003,Task: reconciliationapp.viewGlobalBill,View reconciliation global bill details
+dd168711-b519-4b6f-99c8-83152f571004,Task: reconciliationapp.lock,Recovery lock global bills
+dd168711-b519-4b6f-99c8-83152f571005,Task: reconciliationapp.markItems,Mark reconciliation bill items
+dd168711-b519-4b6f-99c8-83152f571006,Task: reconciliationapp.comment,Add reconciliation comments
+dd168711-b519-4b6f-99c8-83152f571007,Task: reconciliationapp.unlock,Administratively unlock global bills

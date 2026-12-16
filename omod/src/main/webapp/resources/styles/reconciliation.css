@@ -1,0 +1,222 @@
+#body-wrapper,
+#breadcrumbs,
+#content {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+}
+#content {
+    min-height: calc(100vh - 130px);
+    border-radius: 0;
+}
+#breadcrumbs {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+.recon-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px 24px 32px;
+    box-sizing: border-box;
+}
+.recon-nav { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #ddd; }
+.recon-nav a { padding: 10px 14px; text-decoration: none; }
+.recon-nav a.active { border-bottom: 3px solid #007fff; font-weight: bold; }
+.recon-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.recon-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid #ddd; border-radius: 4px; background: #fff; text-decoration: none; }
+.recon-card i { font-size: 30px; }
+.recon-capabilities { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; color: #555; }
+.recon-chart-panel { margin-top: 24px; width: 100%; }
+.recon-month-picker { position: relative; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: bold; }
+.recon-month-filter { display: flex; flex-direction: column; gap: 4px; }
+.recon-filters .recon-month-picker { margin: 0; font-weight: normal; }
+.recon-filters .recon-month-popup { left: 0; }
+.recon-month-button {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-width: 180px; padding: 6px 10px;
+    font-weight: normal; text-align: left;
+    background: #fff; border: 1px solid #bbb; border-radius: 3px; cursor: pointer;
+}
+.recon-month-popup {
+    position: absolute; top: 100%; left: 52px; z-index: 20;
+    width: 260px; margin-top: 4px; padding: 10px;
+    background: #fff; border: 1px solid #ccc; border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.recon-month-popup-year { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.recon-month-popup-year button {
+    width: 28px; height: 28px; border: 1px solid #ccc; background: #f7f7f7; border-radius: 3px; cursor: pointer;
+}
+.recon-month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.recon-month-grid button {
+    padding: 8px 4px; border: 1px solid transparent; background: #f4f7f5; border-radius: 3px; cursor: pointer;
+}
+.recon-month-grid button.selected { background: #1f7a4d; color: #fff; }
+.recon-month-grid button:hover { border-color: #1f7a4d; }
+.recon-chart-status { min-height: 1.2em; margin: 0 0 8px; color: #666; }
+.recon-chart-wrap { position: relative; width: 100%; height: 420px; }
+.recon-filters, .recon-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0; overflow: visible; }
+.recon-filters { position: relative; z-index: 30; }
+.recon-filters label { display: flex; flex-direction: column; gap: 4px; }
+.recon-filters > span { display: flex; flex-direction: column; gap: 4px; }
+.recon-filters span.date { display: inline-flex; align-items: center; gap: 6px; }
+.recon-filters span.date input { width: 11em; }
+.recon-irembo-filters span.date input { width: 16em; }
+.recon-filters select { min-width: 240px; }
+.recon-insurance-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 16px; margin: 8px 0 16px; }
+.recon-insurance-list label { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.recon-muted { color: #777; }
+.recon-voucher-overlay { position: fixed; inset: 0; z-index: 6000; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; }
+.recon-voucher-dialog { margin-top: 12vh; width: 360px; max-width: 92vw; padding: 18px; background: #fff; border-radius: 4px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); }
+.recon-voucher-dialog h3 { margin-top: 0; }
+.recon-voucher-dialog label { display: flex; flex-direction: column; gap: 4px; }
+.recon-voucher-dialog input[type=text] { width: 100%; box-sizing: border-box; }
+.recon-voucher-message { margin: 10px 0 0; color: #a40000; }
+.recon-voucher-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.recon-voucher-banner { padding: 10px 12px; margin: 0 0 12px; border-left: 4px solid #1f7a4d; background: #eef6f1; }
+.recon-group-table { max-width: 720px; }
+.recon-selected-row td { background: #eef6f1; font-weight: bold; }
+.recon-lock-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 0 0 12px; }
+.recon-lock-bar label { display: flex; flex-direction: column; gap: 4px; }
+.recon-lock-col { width: 36px; text-align: center; }
+.recon-insurance-filter { min-width: 280px; }
+.recon-insurance-filter .select2-container { min-width: 280px; }
+.recon-table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; }
+.recon-row-lock,
+.recon-row-refresh {
+    margin-left: 6px;
+    padding: 4px 8px;
+    min-width: 0;
+    line-height: 1;
+}
+.recon-actions-cell { white-space: nowrap; }
+.recon-mismatch td { background: #fff4df; }
+.recon-mismatch td.recon-actions-cell { background: #ffe8b8; }
+.recon-scope-note { margin: 0 0 12px; color: #8a5a00; }
+.recon-voucher-pending { color: #555; cursor: help; }.recon-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 0;
+}
+.recon-pager-links { display: inline-flex; align-items: center; gap: 12px; }
+.recon-pager-links .disabled { color: #999; }
+.recon-bill-report-table th { white-space: nowrap; }
+.recon-table { width: 100%; border-collapse: collapse; background: #fff; }
+.recon-table th, .recon-table td { padding: 9px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+.recon-table th { background: #f3f3f3; }
+.recon-category td { background: #e7f2ec; font-weight: 600; }
+.recon-category-total td { background: #e8eef5; font-weight: 700; }
+.recon-category-excluded td { background: #f4f4f4; font-weight: 600; }
+.recon-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.recon-heading-actions { display: inline-flex; align-items: center; gap: 8px; }
+.recon-header-refresh { margin: 0; }
+.recon-back-link {
+    display: inline-block;
+    margin-bottom: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.recon-back-link i { margin-right: 4px; }
+.recon-info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 16px 0 20px;
+}
+.recon-info-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 14px 16px;
+    min-width: 0;
+}
+.recon-info-card h3 {
+    margin: 0 0 12px;
+    font-size: 1.05em;
+}
+.recon-info-card dl {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+.recon-info-card dl > div {
+    display: grid;
+    grid-template-columns: minmax(110px, 42%) 1fr;
+    gap: 8px;
+    align-items: start;
+}
+.recon-info-card dt {
+    margin: 0;
+    color: #666;
+    font-weight: 600;
+}
+.recon-info-card dd {
+    margin: 0;
+    word-break: break-word;
+}
+@media (max-width: 1100px) {
+    .recon-info-cards { grid-template-columns: 1fr; }
+}
+.recon-status { padding: 7px 10px; border-radius: 3px; font-weight: bold; }
+.recon-locked { color: #a40000; background: #ffe8e8; }
+.recon-open { color: #176b2c; background: #e6f6ea; }
+.recon-notice { padding: 12px; margin: 12px 0; border-left: 4px solid #a40000; background: #fff4f4; }
+.recon-mark-form { display: grid; gap: 6px; min-width: 210px; }
+.recon-inline-form { display: inline-block; margin-top: 6px; }
+.recon-lock-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+.recon-lock-row input[name=reason] { flex: 0 1 320px; min-width: 200px; margin: 0; }
+.recon-lock-row button { margin: 0; white-space: nowrap; }
+.recon-adjustment-note { color: #555; font-size: 0.9em; }
+.recon-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.45); }
+.recon-modal-backdrop.open { display: flex; }
+.recon-modal { width: 440px; max-width: calc(100vw - 32px); padding: 20px 24px; border-radius: 4px; background: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.recon-modal h3 { margin-top: 0; }
+.recon-modal-item { margin-bottom: 14px; color: #555; }
+.recon-modal label { display: block; margin-bottom: 12px; }
+.recon-modal select, .recon-modal input, .recon-modal textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; }
+.recon-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; align-items: center; }
+.recon-verified-link { text-decoration: none; font-weight: 600; }
+.recon-transfer-ready { display: inline-block; padding: 2px 8px; border-radius: 10px; color: #176b2c; background: #e6f6ea; font-weight: 600; font-size: 0.9em; }
+.recon-copy-btn { margin: 0 0 0 6px; padding: 2px 6px; min-width: 0; line-height: 1; vertical-align: middle; }
+.recon-copy-status { margin-left: 6px; color: #176b2c; font-size: 0.85em; }
+.recon-verified-details { margin: 0 0 8px; display: grid; gap: 10px; }
+.recon-verified-details > div { display: grid; grid-template-columns: minmax(120px, 40%) 1fr; gap: 8px; }
+.recon-verified-details dt { margin: 0; color: #666; font-weight: 600; }
+.recon-verified-details dd { margin: 0; word-break: break-word; }
+.recon-http-error td { background: #fde8e8; }
+.recon-log-url { word-break: break-all; max-width: 420px; }
+.recon-log-modal { width: 720px; max-height: calc(100vh - 48px); overflow: auto; }
+.recon-log-body {
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 220px;
+    overflow: auto;
+    background: #f7f7f7;
+    padding: 8px;
+    border: 1px solid #e2e2e2;
+}
+.recon-irembo-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.recon-irembo-chart-head h3 { margin: 0; }
+.recon-irembo-refresh { display: inline-flex; align-items: center; gap: 8px; }
+.recon-irembo-refresh input { width: 5em; }
+.recon-live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #1f7a4d;
+    vertical-align: middle;
+}
+.recon-live-dot.pulse { animation: recon-live-pulse 0.8s ease; }
+@keyframes recon-live-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.6); opacity: 0.35; }
+    100% { transform: scale(1); opacity: 1; }
+}
