@@ -18,7 +18,7 @@ jobs:
           distribution: 'temurin'
           java-version: 8
           cache: 'maven'
-          server-id: openmrs-repo-snapshots
+          server-id: openmrs-repo-modules-rwandaemr-snapshots
           server-username: MAVEN_REPOSITORY_USERNAME
           server-password: MAVEN_REPOSITORY_PASSWORD
       - name: Maven Deploy
