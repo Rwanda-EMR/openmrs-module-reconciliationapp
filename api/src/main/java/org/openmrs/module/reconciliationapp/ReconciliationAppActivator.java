@@ -80,7 +80,7 @@ public class ReconciliationAppActivator extends BaseModuleActivator {
 		boolean changed = false;
 		for (String privilegeName : uniqueNames) {
 			Privilege privilege = userService.getPrivilege(privilegeName);
-			if (privilege != null && !role.getPrivileges().contains(privilege)) {
+			if (privilege != null && (role.getPrivileges() == null || !role.getPrivileges().contains(privilege))) {
 				role.addPrivilege(privilege);
 				changed = true;
 			}
